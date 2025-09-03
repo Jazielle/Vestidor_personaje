@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    android:background="@drawable/fondo"
+    android:padding="8dp">
+
+    <!-- Inventario -->
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="6dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="INVENTARIO"
+                android:textStyle="bold"
+                android:textSize="16sp"
+                android:layout_marginBottom="6dp" />
+
+            <!-- Imagen Arriba -->
+            <ImageView
+                android:id="@+id/itemTop"
+                android:layout_width="168dp"
+                android:layout_height="142dp"
+                android:layout_marginBottom="6dp"
+                android:adjustViewBounds="true"
+                android:background="#22FFFFFF"
+                android:clickable="true"
+                android:focusable="true"
+                android:src="@drawable/arriba" />
+            <Button
+                android:id="@+id/btnClearTop"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Quitar Arriba"
+                android:layout_marginBottom="10dp" />
+
+            <ImageView
+                android:id="@+id/itemBottom"
+                android:layout_width="167dp"
+                android:layout_height="121dp"
+                android:layout_marginBottom="6dp"
+                android:adjustViewBounds="true"
+                android:background="#22FFFFFF"
+                android:clickable="true"
+                android:focusable="true"
+                android:src="@drawable/abajo" />
+
+            <Button
+                android:id="@+id/btnClearBottom"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Quitar Abajo"
+                android:layout_marginBottom="10dp" />
+
+            <ImageView
+                android:id="@+id/itemHair"
+                android:layout_width="168dp"
+                android:layout_height="105dp"
+                android:layout_marginBottom="6dp"
+                android:adjustViewBounds="true"
+                android:background="#22FFFFFF"
+                android:clickable="true"
+                android:focusable="true"
+                android:src="@drawable/cabello" />
+
+            <Button
+                android:id="@+id/btnClearHair"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Quitar Cabello"
+                android:layout_marginBottom="10dp" />
+
+            <!-- Reset total -->
+            <Button
+                android:id="@+id/btnReset"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Quitar TODO (reset)" />
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Panel derecho: personaje + progreso -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:paddingLeft="6dp"
+        android:paddingRight="6dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="PERSONAJE"
+            android:textStyle="bold"
+            android:textSize="16sp"
+            android:layout_margin="8dp" />
+
+        <FrameLayout
+            android:id="@+id/characterContainer"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <FrameLayout
+                android:id="@+id/frameCharacter"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <!-- Base del personaje Steve -->
+                <ImageView
+                    android:id="@+id/ivBase"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:src="@drawable/stive"
+                    android:adjustViewBounds="true"
+                    android:scaleType="fitCenter" />
+
+                <ImageView
+                    android:id="@+id/ivHair"
+                    android:layout_width="250dp"
+                    android:layout_height="220dp"
+                    android:layout_gravity="center"
+                    android:layout_marginTop="-120dp"
+                    android:scaleType="fitCenter" />
+
+                <ImageView
+                    android:id="@+id/ivTop"
+                    android:layout_width="239dp"
+                    android:layout_height="223dp"
+                    android:layout_gravity="center"
+                    android:layout_marginTop="-5dp"
+                    android:scaleType="fitCenter" />
+
+                <ImageView
+                    android:id="@+id/ivBottom"
+                    android:layout_width="200dp"
+                    android:layout_height="180dp"
+                    android:layout_gravity="center"
+                    android:layout_marginTop="60dp"
+                    android:scaleType="fitCenter" />
+
+            </FrameLayout>
+
+            <!-- Progress circular -->
+            <ProgressBar
+                android:id="@+id/progressCircle"
+                android:layout_width="120dp"
+                android:layout_height="120dp"
+                android:layout_gravity="center"
+                android:indeterminate="false"
+                android:max="100"
+                android:progress="0"
+                android:progressDrawable="@drawable/progress_bar_circular"
+                android:visibility="gone" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Listo"
+            android:layout_marginTop="8dp"
+            android:layout_marginLeft="8dp" />
+    </LinearLayout>
+
+</LinearLayout>
